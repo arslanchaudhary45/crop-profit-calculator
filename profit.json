@@ -1,0 +1,28 @@
+{
+  "calculations": [
+    {
+      "id": 1,
+      "crop": "Wheat (demo)",
+      "season": "rabi",
+      "area": 5.0,
+      "area_unit": "acre",
+      "yield_per_unit": 40.0,
+      "yield_unit": "maund",
+      "price_per_yield_unit": 4200.0,
+      "seeds_cost": 25000.0,
+      "fertilizer_cost": 40000.0,
+      "labor_cost": 30000.0,
+      "irrigation_cost": 15000.0,
+      "other_cost": 5000.0,
+      "area_acres": 5.0,
+      "area_kanal": 40.0,
+      "total_yield": 200.0,
+      "revenue_pkr": 840000.0,
+      "total_expenses_pkr": 115000.0,
+      "profit_pkr": 725000.0,
+      "profit_per_acre": 145000.0,
+      "profit_per_kanal": 18125.0,
+      "created": "2026-11-01"
+    }
+  ]
+}

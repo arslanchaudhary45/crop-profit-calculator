@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+<div class="stat"><div class="label">Calculations</div><div class="value">{{ stats.calculations }}</div></div><div class="stat"><div class="label">Total revenue (PKR)</div><div class="value">{{ stats.revenue }}</div></div><div class="stat"><div class="label">Total expenses (PKR)</div><div class="value">{{ stats.expenses }}</div></div><div class="stat"><div class="label">Total profit (PKR)</div><div class="value">{{ stats.profit }}</div></div><div class="stat"><div class="label">Avg profit / acre (PKR)</div><div class="value">{{ stats.avg_profit_per_acre }}</div></div>
+</div>
+
+
+<div class="card">
+  <h2>How it works</h2>
+  <p class="help">Enter the area (in acres or kanal — 1 acre = 8 kanal in Pakistan),
+  the yield per acre/kanal and the price per yield unit. Revenue is yield x price;
+  profit is revenue minus all five expense types. Every result is shown both
+  <strong>per acre</strong> and <strong>per kanal</strong>.</p>
+</div>
+
+
+<div class="card">
+  <h2>Add a calculation</h2>
+  <form method="post" action="{{ url_for('add_calculation') }}">
+    <div class="form-row">
+      <div class="field">
+        <label for="crop">Crop</label>
+        <input type="text" id="crop" name="crop" required>
+      </div>
+      <div class="field">
+        <label for="season">Season</label>
+        <select id="season" name="season">
+          <option value="rabi" selected>rabi</option>
+          <option value="kharif" >kharif</option>
+          <option value="other" >other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="area">Area</label>
+        <input type="number" id="area" name="area" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="area_unit">Area unit</label>
+        <select id="area_unit" name="area_unit">
+          <option value="acre" selected>acre</option>
+          <option value="kanal" >kanal</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="yield_per_unit">Yield per acre/kanal</label>
+        <input type="number" id="yield_per_unit" name="yield_per_unit" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="yield_unit">Yield unit</label>
+        <select id="yield_unit" name="yield_unit">
+          <option value="maund" selected>maund</option>
+          <option value="kg" >kg</option>
+          <option value="ton" >ton</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price_per_yield_unit">Price per yield unit (PKR)</label>
+        <input type="number" id="price_per_yield_unit" name="price_per_yield_unit" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="seeds_cost">Seeds cost (PKR)</label>
+        <input type="number" id="seeds_cost" name="seeds_cost" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="fertilizer_cost">Fertilizer cost (PKR)</label>
+        <input type="number" id="fertilizer_cost" name="fertilizer_cost" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="labor_cost">Labor cost (PKR)</label>
+        <input type="number" id="labor_cost" name="labor_cost" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="irrigation_cost">Irrigation cost (PKR)</label>
+        <input type="number" id="irrigation_cost" name="irrigation_cost" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="other_cost">Other cost (PKR)</label>
+        <input type="number" id="other_cost" name="other_cost" step="any" min="0">
+      </div>
+    </div>
+    <button class="btn" type="submit">Add calculation</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Calculations</h2>
+  {% if calculations %}
+  <table>
+    <thead>
+      <tr><th>#</th><th>Crop</th><th>Season</th><th>Area</th><th>Area unit</th><th>Yield per acre/kanal</th><th>Yield unit</th><th>Price per yield unit (PKR)</th><th>Seeds cost (PKR)</th><th>Fertilizer cost (PKR)</th><th>Labor cost (PKR)</th><th>Irrigation cost (PKR)</th><th>Other cost (PKR)</th><th>Revenue (PKR)</th><th>Expenses (PKR)</th><th>Profit (PKR)</th><th>Profit / acre (PKR)</th><th>Profit / kanal (PKR)</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for r in calculations %}
+      <tr><td>{{ r.id }}</td><td>{{ r.crop or '&ndash;' }}</td><td>{{ r.season or '&ndash;' }}</td><td class="num">{{ r.area }}</td><td>{{ r.area_unit or '&ndash;' }}</td><td class="num">{{ r.yield_per_unit }}</td><td>{{ r.yield_unit or '&ndash;' }}</td><td class="num">{{ r.price_per_yield_unit }}</td><td class="num">{{ r.seeds_cost }}</td><td class="num">{{ r.fertilizer_cost }}</td><td class="num">{{ r.labor_cost }}</td><td class="num">{{ r.irrigation_cost }}</td><td class="num">{{ r.other_cost }}</td><td class="num">{{ r.revenue_pkr }}</td><td class="num">{{ r.total_expenses_pkr }}</td><td class="num">{{ r.profit_pkr }}</td><td class="num">{{ r.profit_per_acre }}</td><td class="num">{{ r.profit_per_kanal }}</td>      <td><div class="btn-row"><a class="btn small secondary" href="{{ url_for('edit_calculation_form', record_id=r.id) }}">Edit</a><form class="inline" method="post" action="{{ url_for('delete_calculation', record_id=r.id) }}"><button class="btn small danger" type="submit" data-confirm="Delete this calculation?">Delete</button></form></div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No calculations yet. Add the first one above.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
